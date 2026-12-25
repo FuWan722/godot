@@ -662,6 +662,15 @@ void Camera3D::set_keep_aspect_mode(KeepAspect p_aspect) {
 	notify_property_list_changed();
 }
 
+void Camera3D::set_visibility_range_scale(float p_scale) {
+	visibility_range_scale = MAX(p_scale, 0.001f);
+	RenderingServer::get_singleton()->camera_set_visibility_range_scale(camera, visibility_range_scale);
+}
+
+float Camera3D::get_visibility_range_scale() const {
+	return visibility_range_scale;
+}
+
 Camera3D::KeepAspect Camera3D::get_keep_aspect_mode() const {
 	return keep_aspect;
 }
@@ -727,6 +736,8 @@ void Camera3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_compositor"), &Camera3D::get_compositor);
 	ClassDB::bind_method(D_METHOD("set_keep_aspect_mode", "mode"), &Camera3D::set_keep_aspect_mode);
 	ClassDB::bind_method(D_METHOD("get_keep_aspect_mode"), &Camera3D::get_keep_aspect_mode);
+	ClassDB::bind_method(D_METHOD("set_visibility_range_scale", "scale"), &Camera3D::set_visibility_range_scale);
+	ClassDB::bind_method(D_METHOD("get_visibility_range_scale"), &Camera3D::get_visibility_range_scale);
 	ClassDB::bind_method(D_METHOD("set_doppler_tracking", "mode"), &Camera3D::set_doppler_tracking);
 	ClassDB::bind_method(D_METHOD("get_doppler_tracking"), &Camera3D::get_doppler_tracking);
 	ClassDB::bind_method(D_METHOD("get_frustum"), &Camera3D::_get_frustum);
@@ -742,6 +753,7 @@ void Camera3D::_bind_methods() {
 	//ClassDB::bind_method(D_METHOD("_camera_make_current"),&Camera::_camera_make_current );
 
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "keep_aspect", PROPERTY_HINT_ENUM, "Keep Width,Keep Height"), "set_keep_aspect_mode", "get_keep_aspect_mode");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "visibility_range_scale", PROPERTY_HINT_RANGE, "0.001,10,0.001,or_greater"), "set_visibility_range_scale", "get_visibility_range_scale");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "cull_mask", PROPERTY_HINT_LAYERS_3D_RENDER), "set_cull_mask", "get_cull_mask");
 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "environment", PROPERTY_HINT_RESOURCE_TYPE, Environment::get_class_static()), "set_environment", "get_environment");
 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "attributes", PROPERTY_HINT_RESOURCE_TYPE, "CameraAttributesPractical,CameraAttributesPhysical"), "set_attributes", "get_attributes");
