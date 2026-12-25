@@ -85,6 +85,7 @@ public:
 		Vector2 offset;
 		uint32_t visible_layers;
 		bool vaspect;
+		float visibility_range_scale = 1.0f;
 		RID env;
 		RID attributes;
 		RID compositor;
@@ -120,6 +121,7 @@ public:
 	virtual void camera_set_camera_attributes(RID p_camera, RID p_attributes);
 	virtual void camera_set_compositor(RID p_camera, RID p_compositor);
 	virtual void camera_set_use_vertical_aspect(RID p_camera, bool p_enable);
+	virtual void camera_set_visibility_range_scale(RID p_camera, float p_scale);
 	virtual bool is_camera(RID p_camera) const;
 #ifndef XR_DISABLED
 	virtual bool is_xr_camera(RID p_camera) const;
@@ -1132,6 +1134,7 @@ public:
 		uint64_t viewport_mask;
 		Scenario *scenario = nullptr;
 		Vector3 camera_position;
+		float vis_range_scale = 1.0f;
 		uint32_t cull_offset;
 		uint32_t cull_count;
 	};
@@ -1139,7 +1142,7 @@ public:
 	void _visibility_cull_threaded(uint32_t p_thread, VisibilityCullData *cull_data);
 	void _visibility_cull(const VisibilityCullData &cull_data, uint64_t p_from, uint64_t p_to);
 	template <bool p_fade_check>
-	_FORCE_INLINE_ int _visibility_range_check(InstanceVisibilityData &r_vis_data, const Vector3 &p_camera_pos, uint64_t p_viewport_mask);
+	_FORCE_INLINE_ int _visibility_range_check(InstanceVisibilityData &r_vis_data, const Vector3 &p_camera_pos, float p_vis_range_scale, uint64_t p_viewport_mask);
 
 	struct CullData {
 		Cull *cull = nullptr;
@@ -1151,6 +1154,7 @@ public:
 		const RendererSceneOcclusionCull::HZBuffer *occlusion_buffer;
 		const Projection *camera_matrix;
 		uint64_t visibility_viewport_mask;
+		float visibility_range_scale = 1.0f;
 	};
 
 	void _scene_cull_threaded(uint32_t p_thread, CullData *cull_data);
