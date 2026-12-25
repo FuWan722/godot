@@ -730,6 +730,7 @@ public:
 	FUNC2(camera_set_camera_attributes, RID, RID)
 	FUNC2(camera_set_compositor, RID, RID)
 	FUNC2(camera_set_use_vertical_aspect, RID, bool)
+	FUNC2(camera_set_visibility_range_scale, RID, float)
 
 	/* OCCLUDER */
 	FUNCRIDSPLIT(occluder)

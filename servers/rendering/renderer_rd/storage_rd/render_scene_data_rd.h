@@ -43,6 +43,7 @@ public:
 	bool calculate_motion_vectors = false;
 
 	Transform3D cam_transform;
+	float visibility_range_scale = 1.0f;
 	Projection cam_projection;
 	Vector2 taa_jitter;
 	float taa_frame_count = 0.0f;

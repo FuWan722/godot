@@ -1378,6 +1378,7 @@ void RendererSceneRenderRD::render_scene(const Ref<RenderSceneBuffers> &p_render
 	{
 		// Our first camera is used by default
 		scene_data.cam_transform = p_camera_data->main_transform;
+		scene_data.visibility_range_scale = p_camera_data->visibility_range_scale;
 		scene_data.cam_projection = p_camera_data->main_projection;
 		scene_data.cam_orthogonal = p_camera_data->is_orthogonal;
 		scene_data.camera_visible_layers = p_camera_data->visible_layers;

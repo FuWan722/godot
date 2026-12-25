@@ -308,6 +308,7 @@ public:
 		bool is_orthogonal;
 		uint32_t visible_layers;
 		bool vaspect;
+		float visibility_range_scale = 1.0f;
 
 		// Main/center projection
 		Transform3D main_transform;
